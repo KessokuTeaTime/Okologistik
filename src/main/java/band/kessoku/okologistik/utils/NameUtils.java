@@ -5,6 +5,10 @@ import java.util.stream.Collectors;
 
 public final class NameUtils {
 
+    public static String regNameToLocalizedName(String... args) {
+        return snakeCaseToReadable(String.join("_", args));
+    }
+
     public static String refNameToLocalizedName(String refName) {
         return snakeCaseToReadable(constantNameToSnakeCase(refName));
     }

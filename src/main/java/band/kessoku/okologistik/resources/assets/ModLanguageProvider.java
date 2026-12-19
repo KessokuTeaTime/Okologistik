@@ -2,6 +2,7 @@ package band.kessoku.okologistik.resources.assets;
 
 import band.kessoku.okologistik.Okologistik;
 import band.kessoku.okologistik.api.ref.Ref;
+import band.kessoku.okologistik.common.blocks.CrystalBlocks;
 import band.kessoku.okologistik.common.items.Crystals;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
@@ -14,16 +15,15 @@ public final class ModLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        registerItemTranslations(Crystals.values());
+        add("itemGroup.okologistik", "Okologistik");
+
+        registerRefTranslations(Crystals.values());
+        registerRefTranslations(CrystalBlocks.values());
     }
 
-    public <T extends Item> void registerItemTranslations(Ref<Item, T>[] refs) {
-        try {
-            for (Ref<Item, T> ref : refs) {
-                ref.addLocalization(this);
-            }
-        } catch (UnsupportedOperationException e) {
-            Okologistik.LOGGER.warn("Failed to add localization for some items: {}", e.getMessage());
+    public <T> void registerRefTranslations(Ref<T, T>[] refs) {
+        for (Ref<T, T> ref : refs) {
+            ref.addLocalization(this);
         }
     }
 }

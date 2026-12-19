@@ -1,5 +1,6 @@
 package band.kessoku.okologistik;
 
+import band.kessoku.okologistik.common.blocks.ModBlocks;
 import band.kessoku.okologistik.common.items.ModItems;
 import com.mojang.logging.LogUtils;
 import net.neoforged.api.distmarker.Dist;
@@ -15,6 +16,7 @@ public class Okologistik {
 
     public Okologistik(IEventBus eventBus, ModContainer modContainer, Dist dist) {
         ModItems.register(eventBus);
+        ModBlocks.register(eventBus);
     }
 
 }

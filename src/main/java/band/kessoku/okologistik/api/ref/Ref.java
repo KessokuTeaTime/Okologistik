@@ -4,6 +4,8 @@ import band.kessoku.okologistik.utils.NameUtils;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -38,6 +40,11 @@ public interface Ref<R, T extends R> {
 
     // MODEL & CLIENT ITEM & BLOCK STATE
     default void addModel(ModelProvider provider, BlockModelGenerators blockModelGenerators, ItemModelGenerators itemModelGenerators) {
+        throw new UnsupportedOperationException("Not implemented in this reference");
+    }
+
+    // RECIPES
+    default void addRecipe(HolderLookup.Provider provider, RecipeOutput output) {
         throw new UnsupportedOperationException("Not implemented in this reference");
     }
 }

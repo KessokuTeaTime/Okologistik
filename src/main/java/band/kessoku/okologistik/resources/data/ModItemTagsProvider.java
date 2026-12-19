@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagsProvider extends ItemTagsProvider {
+public final class ModItemTagsProvider extends ItemTagsProvider {
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, Okologistik.MOD_ID);
     }
@@ -22,12 +22,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     }
 
     private void addRefTags(RefTag<Item>[] values) {
-        try {
-            for (RefTag<Item> tag : values) {
-                tag.registerItemTag(this.tag(tag.get()));
-            }
-        } catch (UnsupportedOperationException e) {
-            Okologistik.LOGGER.warn("Failed to register item tags");
+        for (RefTag<Item> tag : values) {
+            tag.registerItemTag(this.tag(tag.get()));
         }
     }
 }
