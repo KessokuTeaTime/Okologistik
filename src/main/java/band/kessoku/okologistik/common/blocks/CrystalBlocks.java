@@ -19,6 +19,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -27,19 +30,21 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
 
 public enum CrystalBlocks implements ItemLikeRef<Block, Block> {
-    CERES(Crystals.Tags.CERES),
-    HAUMEA(Crystals.Tags.HAUMEA),
-    QUAOAR(Crystals.Tags.QUAOAR),
-    ORCUS(Crystals.Tags.ORCUS),
-    ERIS(Crystals.Tags.ERIS);
+    CERES(Crystals.Tags.CERES, MapColor.COLOR_GREEN),
+    HAUMEA(Crystals.Tags.HAUMEA, MapColor.COLOR_RED),
+    QUAOAR(Crystals.Tags.QUAOAR, MapColor.COLOR_BLUE),
+    ORCUS(Crystals.Tags.ORCUS, MapColor.COLOR_PURPLE),
+    ERIS(Crystals.Tags.ERIS, MapColor.COLOR_BLACK);
 
     private DeferredBlock<Block> deferredBlock;
     private DeferredItem<BlockItem> deferredBlockItem;
 
     private final Crystals.Tags tag;
+    private final MapColor color;
 
-    CrystalBlocks(Crystals.Tags tag) {
+    CrystalBlocks(Crystals.Tags tag, MapColor color) {
         this.tag = tag;
+        this.color = color;
     }
 
     @Override
@@ -49,7 +54,10 @@ public enum CrystalBlocks implements ItemLikeRef<Block, Block> {
 
     @Override
     public void register(DeferredRegister<Block> deferredRegister) {
-        this.deferredBlock = ((DeferredRegister.Blocks) deferredRegister).registerSimpleBlock(this.name().toLowerCase() + "ite_crystal_block");
+        this.deferredBlock = ((DeferredRegister.Blocks) deferredRegister).registerSimpleBlock(
+                this.name().toLowerCase() + "ite_crystal_block",
+                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(color)
+        );
     }
 
     public DeferredHolder<Item, BlockItem> getBlockItem() {
