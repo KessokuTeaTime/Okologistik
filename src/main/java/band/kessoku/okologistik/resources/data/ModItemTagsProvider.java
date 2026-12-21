@@ -16,14 +16,17 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         super(output, lookupProvider, Okologistik.MOD_ID);
     }
 
+    private HolderLookup.Provider provider;
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
+        this.provider = provider;
         addRefTags(Crystals.Tags.values());
     }
 
     private void addRefTags(RefTag<Item>[] values) {
         for (RefTag<Item> tag : values) {
-            tag.registerItemTag(this.tag(tag.get()));
+            tag.registerItemTag(provider, this.tag(tag.get()));
         }
     }
 }

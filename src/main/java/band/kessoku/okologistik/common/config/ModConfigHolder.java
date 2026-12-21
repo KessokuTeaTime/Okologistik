@@ -11,12 +11,12 @@ public final class ModConfigHolder {
 
     private final ModConfigSpec.Builder builder;
 
-    public final LaserDrillConfig laserDrillConfig;
+    public final LaserDrillConfig laserDrill;
 
     private ModConfigHolder(ModConfigSpec.Builder builder) {
         this.builder = builder;
         builder.push("general");
-        this.laserDrillConfig = registerModConfig(LaserDrillConfig::new);
+        this.laserDrill = registerModConfig(LaserDrillConfig::new);
         builder.pop();
     }
 

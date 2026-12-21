@@ -8,7 +8,7 @@ public final class LaserDrillConfig extends AbstractModConfig {
 
     LaserDrillConfig(ModConfigSpec.Builder builder) {
         super(builder, "laser_drill");
-        this.enableLaserDrill = builder.define("enableLaserDrill", true);
+        this.enableLaserDrill = builder.define("enable_laser_drill", true);
     }
 
 }

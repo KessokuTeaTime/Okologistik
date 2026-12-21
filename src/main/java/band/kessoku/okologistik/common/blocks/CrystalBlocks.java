@@ -115,7 +115,7 @@ public enum CrystalBlocks implements ItemLikeRef<Block, Block> {
         }
 
         @Override
-        public void registerBlockTag(TagAppender<Block> tag) {
+        public void registerBlockTag(HolderLookup.@NotNull Provider provider, TagAppender<Block> tag) {
             tag.add(crystalBlock.get().getKey());
         }
     }

@@ -17,10 +17,13 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 public class ModEventHandler {
 
     @SubscribeEvent
-    public static void gatherData(final GatherDataEvent event) {
+    public static void gatherClientData(final GatherDataEvent.Client event) {
         event.createProvider(ModLanguageProvider::new);
         event.createProvider(ModModelProvider::new);
+    }
 
+    @SubscribeEvent
+    public static void gatherServerData(final GatherDataEvent.Client event) {
         event.createProvider(ModItemTagsProvider::new);
         event.createProvider(ModBlockTagsProvider::new);
         event.createProvider(ModRecipesProvider.Runner::new);

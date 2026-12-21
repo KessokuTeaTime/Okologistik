@@ -10,6 +10,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.tags.TagKey;
@@ -88,7 +89,7 @@ public enum Crystals implements ItemLikeRef<Item, Item> {
         }
 
         @Override
-        public void registerItemTag(TagAppender<Item> tag) {
+        public void registerItemTag(HolderLookup.@NotNull Provider provider, TagAppender<Item> tag) {
             tag.add(item.get().getKey());
         }
     }

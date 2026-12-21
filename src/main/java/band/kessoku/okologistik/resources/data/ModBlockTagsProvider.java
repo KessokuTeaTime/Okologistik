@@ -16,14 +16,17 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         super(output, lookupProvider, Okologistik.MOD_ID);
     }
 
+    private HolderLookup.Provider provider;
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
+        this.provider = provider;
         addRefTags(CrystalBlocks.Tags.values());
     }
 
     private void addRefTags(RefTag<Block>[] values) {
         for (RefTag<Block> tag : values) {
-            tag.registerBlockTag(this.tag(tag.get()));
+            tag.registerBlockTag(provider, this.tag(tag.get()));
         }
     }
 }
