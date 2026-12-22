@@ -70,13 +70,7 @@ public enum Crystals implements ItemLikeRef<Item, Item> {
     }
 
     public enum Tags implements RefTag<Item> {
-        CERES(Crystals.CERES), HAUMEA(Crystals.HAUMEA), QUAOAR(Crystals.QUAOAR), ORCUS(Crystals.ORCUS), ERIS(Crystals.ERIS);
-
-        private final Crystals item;
-
-        Tags(Crystals crystal) {
-            this.item = crystal;
-        }
+        CERES, HAUMEA, QUAOAR, ORCUS, ERIS;
 
         @Override
         public TagKey<Item> get() {
@@ -90,7 +84,7 @@ public enum Crystals implements ItemLikeRef<Item, Item> {
 
         @Override
         public void registerItemTag(HolderLookup.@NotNull Provider provider, TagAppender<Item> tag) {
-            tag.add(item.get().getKey());
+            tag.add(Crystals.valueOf(name()).get().getKey());
         }
     }
 }

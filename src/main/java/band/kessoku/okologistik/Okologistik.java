@@ -23,8 +23,9 @@ public class Okologistik {
         modContainer.registerConfig(ModConfig.Type.COMMON, ModConfigHolder.CONFIG_SPEC);
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
-        ModItems.register(eventBus);
         ModBlocks.register(eventBus);
+        ModItems.register(eventBus);
+
     }
 
     public static Identifier id(String path) {

@@ -6,7 +6,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://github.com/KessokuTeaTime/Okologistik"
-logoFile="logo.png"
+iconFile="logo.png"
 authors="KessokuTeaTime"
 
 description='''
