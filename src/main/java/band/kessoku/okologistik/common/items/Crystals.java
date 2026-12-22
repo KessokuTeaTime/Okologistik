@@ -9,7 +9,6 @@ import band.kessoku.okologistik.utils.NameUtils;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
@@ -61,7 +60,7 @@ public enum Crystals implements ItemLikeRef<Item, Item> {
 
     @Override
     public void addModel(ModelProvider provider, BlockModelGenerators blockModelGenerators, ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.generateFlatItem(get().get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.declareCustomModelItem(get().get());
         toolSetCollection.registerModels(itemModelGenerators);
     }
 
@@ -83,7 +82,7 @@ public enum Crystals implements ItemLikeRef<Item, Item> {
         }
 
         @Override
-        public void registerItemTag(HolderLookup.@NotNull Provider provider, TagAppender<Item> tag) {
+        public void registerItemTag(@NotNull HolderLookup.Provider provider, TagAppender<Item> tag) {
             tag.add(Crystals.valueOf(name()).get().getKey());
         }
     }

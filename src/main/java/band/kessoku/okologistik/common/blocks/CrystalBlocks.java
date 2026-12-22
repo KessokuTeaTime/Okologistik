@@ -8,7 +8,6 @@ import band.kessoku.okologistik.utils.RecipeUtils;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -56,7 +55,7 @@ public enum CrystalBlocks implements ItemLikeRef<Block, Block> {
     public void register(DeferredRegister<Block> deferredRegister) {
         this.deferredBlock = ((DeferredRegister.Blocks) deferredRegister).registerSimpleBlock(
                 this.name().toLowerCase() + "ite_crystal_block",
-                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(color)
+                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(color).noOcclusion()
         );
     }
 
@@ -80,7 +79,7 @@ public enum CrystalBlocks implements ItemLikeRef<Block, Block> {
 
     @Override
     public void addModel(ModelProvider provider, BlockModelGenerators blockModelGenerators, ItemModelGenerators itemModelGenerators) {
-        blockModelGenerators.createTrivialBlock(get().get(), TexturedModel.CUBE);
+        blockModelGenerators.createNonTemplateModelBlock(get().get());
     }
 
     @Override
