@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "gui_light": "front",
   "textures": {
     "particle": "okologistik:block/orcusite_crystal_particle",

@@ -24,12 +24,19 @@ public final class ModItems {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.okologistik"))
                     .icon(() -> Crystals.ERIS.get().get().getDefaultInstance())
-                    .displayItems((_, output) -> {
-                        acceptRefs(Crystals.values(), output);
-                        acceptRefs(CrystalBlocks.values(), output);
-                    })
+                    .displayItems((_, output) -> displayItems(output))
                     .build()
     );
+
+    private static void displayItems(CreativeModeTab.Output output) {
+        acceptRefs(Crystals.values(), output);
+        acceptRefs(CrystalBlocks.values(), output);
+        for (Crystals crystal : Crystals.values()) {
+            var tools = crystal.toolSetCollection();
+            tools.acceptToolTab(output);
+            tools.acceptWeaponTab(output);
+        }
+    }
 
     private static <T extends ItemLike> void acceptRefs(ItemLikeRef<T, T>[] values, CreativeModeTab.Output output) {
         for (Ref<T, T> value : values) {

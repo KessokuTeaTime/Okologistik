@@ -53,8 +53,9 @@ public enum CrystalBlocks implements ItemLikeRef<Block, Block> {
 
     @Override
     public void register(DeferredRegister<Block> deferredRegister) {
-        this.deferredBlock = ((DeferredRegister.Blocks) deferredRegister).registerSimpleBlock(
+        this.deferredBlock = ((DeferredRegister.Blocks) deferredRegister).registerBlock(
                 this.name().toLowerCase() + "ite_crystal_block",
+                properties -> new CrystalClusterBlock(properties, this),
                 () -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(color).noOcclusion()
         );
     }

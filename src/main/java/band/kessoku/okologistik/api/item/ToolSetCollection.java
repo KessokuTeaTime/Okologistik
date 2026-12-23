@@ -7,7 +7,9 @@ import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -36,6 +38,7 @@ public final class ToolSetCollection {
     private DeferredItem<Item> pickaxe;
     private DeferredItem<Item> shovel;
     private DeferredItem<Item> hoe;
+    private DeferredItem<Item> spear;
 
     private final String name;
     private final ToolMaterial material;
@@ -51,14 +54,16 @@ public final class ToolSetCollection {
         this.pickaxe = register.registerItem(this.name + "_pickaxe", this::createPickaxe);
         this.shovel = register.registerItem(this.name + "_shovel", this::createShovel);
         this.hoe = register.registerItem(this.name + "_hoe", this::createHoe);
+        this.spear = register.registerItem(this.name + "_spear", this::createSpear);
     }
 
     public void registerModels(ItemModelGenerators generators) {
-        generators.generateFlatItem(this.sword().get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        generators.generateFlatItem(this.axe().get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        generators.generateFlatItem(this.pickaxe().get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        generators.generateFlatItem(this.shovel().get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        generators.generateFlatItem(this.hoe().get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        for (DeferredItem<Item> tool : List.of(sword, axe, pickaxe, shovel, hoe)) {
+            generators.declareCustomModelItem(tool.get());
+        }
+        generators.itemModelOutput.accept(spear.get(),
+                ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(spear.get())),
+                new ClientItem.Properties(true, false, 1.95F));
     }
 
     public void registerLocalizations(LanguageProvider provider) {
@@ -67,6 +72,7 @@ public final class ToolSetCollection {
         provider.add(this.pickaxe().get(), NameUtils.regNameToLocalizedName(this.name, "pickaxe"));
         provider.add(this.shovel().get(), NameUtils.regNameToLocalizedName(this.name, "shovel"));
         provider.add(this.hoe().get(), NameUtils.regNameToLocalizedName(this.name, "hoe"));
+        provider.add(spear.get(), NameUtils.regNameToLocalizedName(this.name, "spear"));
     }
 
     public void acceptToolTab(CreativeModeTab.Output output) {
@@ -130,6 +136,12 @@ public final class ToolSetCollection {
 
     public void acceptWeaponTab(CreativeModeTab.Output output) {
         output.accept(this.sword().get());
+        output.accept(spear.get());
+    }
+
+    private Item createSpear(Item.Properties properties) {
+        // Vanilla iron spear timing and velocity thresholds, with this set's material.
+        return new Item(properties.spear(material, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
     }
 
     private Item createSword(Item.Properties properties) {
