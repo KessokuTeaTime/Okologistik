@@ -3,6 +3,7 @@ package band.kessoku.okologistik.resources.data;
 import band.kessoku.okologistik.api.ref.Ref;
 import band.kessoku.okologistik.common.blocks.CrystalBlocks;
 import band.kessoku.okologistik.common.items.Crystals;
+import band.kessoku.okologistik.common.items.MiscItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -22,6 +23,7 @@ public final class ModRecipesProvider extends RecipeProvider {
         for (Crystals value : Crystals.values()) {
             registerRecipes(value.toolSetCollection()::registerRecipes);
         }
+        registerRefRecipes(MiscItems.values());
         registerRefRecipes(CrystalBlocks.values());
     }
 

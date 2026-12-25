@@ -4,6 +4,7 @@ import band.kessoku.okologistik.Okologistik;
 import band.kessoku.okologistik.api.ref.Ref;
 import band.kessoku.okologistik.common.blocks.CrystalBlocks;
 import band.kessoku.okologistik.common.items.Crystals;
+import band.kessoku.okologistik.common.items.MiscItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -18,11 +19,13 @@ public final class ModLanguageProvider extends LanguageProvider {
         add("itemGroup.okologistik", "Okologistik");
 
         registerRefTranslations(Crystals.values());
+        registerRefTranslations(MiscItems.values());
+
         registerRefTranslations(CrystalBlocks.values());
     }
 
-    public <T> void registerRefTranslations(Ref<T, T>[] refs) {
-        for (Ref<T, T> ref : refs) {
+    public void registerRefTranslations(Ref<?, ?>[] refs) {
+        for (Ref<?, ?> ref : refs) {
             ref.addLocalization(this);
         }
     }

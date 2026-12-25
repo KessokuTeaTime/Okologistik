@@ -24,11 +24,11 @@ public final class ModItems {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.okologistik"))
                     .icon(() -> Crystals.ERIS.get().get().getDefaultInstance())
-                    .displayItems((_, output) -> displayItems(output))
+                    .displayItems(ModItems::displayItems)
                     .build()
     );
 
-    private static void displayItems(CreativeModeTab.Output output) {
+    private static void displayItems(CreativeModeTab.ItemDisplayParameters param, CreativeModeTab.Output output) {
         acceptRefs(Crystals.values(), output);
         acceptRefs(CrystalBlocks.values(), output);
         for (Crystals crystal : Crystals.values()) {
@@ -38,14 +38,15 @@ public final class ModItems {
         }
     }
 
-    private static <T extends ItemLike> void acceptRefs(ItemLikeRef<T, T>[] values, CreativeModeTab.Output output) {
-        for (Ref<T, T> value : values) {
+    private static <T extends ItemLike, R extends T> void acceptRefs(ItemLikeRef<T, R>[] values, CreativeModeTab.Output output) {
+        for (Ref<T, R> value : values) {
             output.accept(value.get().get());
         }
     }
 
     public static void register(IEventBus eventBus) {
         registerRefs(Crystals.values());
+        registerRefs(MiscItems.values());
 
         for (CrystalBlocks value : CrystalBlocks.values()) {
             value.registerBlockItem(ITEMS);

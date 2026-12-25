@@ -3,6 +3,7 @@ package band.kessoku.okologistik.resources.data;
 import band.kessoku.okologistik.Okologistik;
 import band.kessoku.okologistik.api.ref.RefTag;
 import band.kessoku.okologistik.common.items.Crystals;
+import band.kessoku.okologistik.common.items.misc.RecordKeyItem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
@@ -22,6 +23,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         this.provider = provider;
         addRefTags(Crystals.Tags.values());
+        addRefTags(RecordKeyItem.RecordItemTag.values());
     }
 
     private void addRefTags(RefTag<Item>[] values) {
