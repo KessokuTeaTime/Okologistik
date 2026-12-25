@@ -1,4 +1,9 @@
 {
+  "block.okologistik.ceresite_crystal_block": "Ceresite Crystal Block",
+  "block.okologistik.erisite_crystal_block": "Erisite Crystal Block",
+  "block.okologistik.haumeaite_crystal_block": "Haumeaite Crystal Block",
+  "block.okologistik.orcusite_crystal_block": "Orcusite Crystal Block",
+  "block.okologistik.quaoarite_crystal_block": "Quaoarite Crystal Block",
   "item.okologistik.ceresite_axe": "Ceresite Axe",
   "item.okologistik.ceresite_crystal": "Ceresite Crystal",
   "item.okologistik.ceresite_hoe": "Ceresite Hoe",

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gems/ceresite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:gems/ceresite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "okologistik:ceresite_sword"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gems/ceresite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "okologistik:ceresite_sword"
+    ]
+  }
+}

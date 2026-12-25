@@ -2,10 +2,6 @@ package band.kessoku.okologistik.api.item;
 
 import band.kessoku.okologistik.utils.NameUtils;
 import band.kessoku.okologistik.utils.RecipeUtils;
-import net.minecraft.advancements.predicates.ItemPredicate;
-import net.minecraft.advancements.triggers.CriteriaTriggers;
-import net.minecraft.advancements.triggers.Criterion;
-import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
@@ -15,7 +11,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.HoeItem;
@@ -28,9 +23,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 public final class ToolSetCollection {
     private DeferredItem<Item> sword;
@@ -72,7 +65,7 @@ public final class ToolSetCollection {
         provider.add(this.pickaxe().get(), NameUtils.regNameToLocalizedName(this.name, "pickaxe"));
         provider.add(this.shovel().get(), NameUtils.regNameToLocalizedName(this.name, "shovel"));
         provider.add(this.hoe().get(), NameUtils.regNameToLocalizedName(this.name, "hoe"));
-        provider.add(spear.get(), NameUtils.regNameToLocalizedName(this.name, "spear"));
+        provider.add(this.spear().get(), NameUtils.regNameToLocalizedName(this.name, "spear"));
     }
 
     public void acceptToolTab(CreativeModeTab.Output output) {
@@ -96,12 +89,6 @@ public final class ToolSetCollection {
                 .pattern(" #")
                 .save(output);
 
-        createRecipe(lookup, RecipeCategory.TOOLS, this.axe().get())
-                .pattern("XX")
-                .pattern("#X")
-                .pattern("# ")
-                .save(output);
-
         createRecipe(lookup, RecipeCategory.TOOLS, this.pickaxe().get())
                 .pattern("XXX")
                 .pattern(" # ")
@@ -120,10 +107,10 @@ public final class ToolSetCollection {
                 .pattern(" #")
                 .save(output);
 
-        createRecipe(lookup, RecipeCategory.TOOLS, this.hoe().get())
-                .pattern("XX")
-                .pattern("# ")
-                .pattern("# ")
+        createRecipe(lookup, RecipeCategory.COMBAT, this.spear().get())
+                .pattern("  X")
+                .pattern(" X ")
+                .pattern("#  ")
                 .save(output);
     }
     
@@ -136,12 +123,7 @@ public final class ToolSetCollection {
 
     public void acceptWeaponTab(CreativeModeTab.Output output) {
         output.accept(this.sword().get());
-        output.accept(spear.get());
-    }
-
-    private Item createSpear(Item.Properties properties) {
-        // Vanilla iron spear timing and velocity thresholds, with this set's material.
-        return new Item(properties.spear(material, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
+        output.accept(this.spear().get());
     }
 
     private Item createSword(Item.Properties properties) {
@@ -164,6 +146,11 @@ public final class ToolSetCollection {
         return new HoeItem(this.material, -2.0f, -1.0f, properties);
     }
 
+    private Item createSpear(Item.Properties properties) {
+        // Vanilla iron spear timing and velocity thresholds, with this set's material.
+        return new Item(properties.spear(material, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
+    }
+
     public DeferredItem<Item> sword() {
         return sword;
     }
@@ -182,5 +169,9 @@ public final class ToolSetCollection {
 
     public DeferredItem<Item> hoe() {
         return hoe;
+    }
+
+    public DeferredItem<Item> spear() {
+        return spear;
     }
 }

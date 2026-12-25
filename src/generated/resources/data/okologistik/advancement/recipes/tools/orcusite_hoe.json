@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gems/orcusite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:gems/orcusite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "okologistik:orcusite_hoe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gems/orcusite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "okologistik:orcusite_hoe"
+    ]
+  }
+}
